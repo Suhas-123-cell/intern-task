@@ -1,5 +1,6 @@
 """Application configuration loaded from environment variables."""
 
+# pyrefly: ignore [missing-import]
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,7 +12,7 @@ class Settings(BaseSettings):
     # Groq / LLM provider
     groq_api_key: str
     groq_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "llama3-8b-8192"
+    llm_model: str = "llama-3.1-8b-instant"
 
     # Application
     app_name: str = "AI Intern Task API"
