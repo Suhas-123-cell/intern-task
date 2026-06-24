@@ -7,6 +7,7 @@ change only this file — the rest of the codebase stays the same.
 
 import logging
 
+# pyrefly: ignore [missing-import]
 from openai import OpenAI, APIConnectionError, APIStatusError, RateLimitError
 
 from app.core.config import settings
@@ -30,18 +31,6 @@ _client = OpenAI(
 
 
 def complete(prompt: str) -> str:
-    """
-    Send *prompt* to the configured LLM and return the text response.
-
-    Args:
-        prompt: The full prompt string to send.
-
-    Returns:
-        The model's text response as a plain string.
-
-    Raises:
-        LLMError: On any provider-side failure (connection, rate limit, API error).
-    """
     logger.info("Calling LLM | model=%s | prompt_chars=%d", settings.llm_model, len(prompt))
 
     try:

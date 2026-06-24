@@ -4,10 +4,7 @@ from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
-
-# ---------------------------------------------------------------------------
 # /summarize
-# ---------------------------------------------------------------------------
 
 
 class SummarizeRequest(BaseModel):
@@ -38,10 +35,7 @@ class SummarizeResponse(BaseModel):
     )
 
 
-# ---------------------------------------------------------------------------
 # /translate
-# ---------------------------------------------------------------------------
-
 
 class TranslateRequest(BaseModel):
     """Input payload for the /translate endpoint."""
@@ -75,10 +69,7 @@ class TranslateResponse(BaseModel):
     )
 
 
-# ---------------------------------------------------------------------------
 # /generate-email
-# ---------------------------------------------------------------------------
-
 
 class GenerateEmailRequest(BaseModel):
     """Input payload for the /generate-email endpoint."""
@@ -121,10 +112,7 @@ class GenerateEmailResponse(BaseModel):
     )
 
 
-# ---------------------------------------------------------------------------
 # /health
-# ---------------------------------------------------------------------------
-
 
 class HealthResponse(BaseModel):
     """Response returned by the GET /health endpoint."""
@@ -132,9 +120,8 @@ class HealthResponse(BaseModel):
     status: str = Field(default="ok", examples=["ok"])
 
 
-# ---------------------------------------------------------------------------
 # Error response
-# ---------------------------------------------------------------------------
+
 
 
 class ErrorResponse(BaseModel):
